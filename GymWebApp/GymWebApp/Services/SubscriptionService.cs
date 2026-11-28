@@ -19,5 +19,31 @@ namespace GymWebApp.Services
         {
             return await _context.Subscriptions.AnyAsync(s => s.UserId == userId && s.EndDate >= DateTime.Today);
         }
+
+        public async Task<List<Subscription>> GetUserSubscriptionsAsync(string userId)
+        {
+
+            return await _context.Subscriptions
+                .Include( s => s.MembershipPlan)
+                .Where( s => s.UserId == userId)
+                .ToListAsync();
+        }
+
+        public async Task<Subscription> AddSubscriptionAsync(string userId, MembershipPlan plan)
+        {
+            var startDate = DateTime.Today;
+            var subscription = new Subscription
+            {
+                UserId = userId,
+                MembershipPlanId = plan.Id,
+                StartDate = startDate,
+                EndDate = startDate.AddDays(plan.DurationDays),
+                PricePaid = plan.Price
+            };
+
+            _context.Subscriptions.Add(subscription);
+            await _context.SaveChangesAsync();
+            return subscription;
+        }
     }
 }

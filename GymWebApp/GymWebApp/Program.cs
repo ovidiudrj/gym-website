@@ -19,6 +19,7 @@ builder.Services.AddDefaultIdentity<AppUser>(options => options.SignIn.RequireCo
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<ISubscriptionService, SubscriptionService>();
+// conectarea interfetei ISubscriptionService;
 
 var app = builder.Build();
 
