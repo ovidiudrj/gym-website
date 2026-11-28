@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using GymWebApp.Models;
+using GymWebApp.Services;
 
 namespace GymWebApp.Controllers
 {
@@ -13,11 +14,17 @@ namespace GymWebApp.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<AppUser> _userManager;
 
+        private readonly ISubscriptionService _subscriptionService;
+
         //UserManager clasa Identity care lucreaza cu utilizatorii, <AppUser> spune si cu ce tip de utilizator lucreaza
-        public SubscriptionsController(ApplicationDbContext context, UserManager<AppUser> userManager) 
+        public SubscriptionsController(ApplicationDbContext context
+            , UserManager<AppUser> userManager
+            , ISubscriptionService subscriptionService
+            ) 
         {
             _context = context;
             _userManager = userManager;
+            _subscriptionService = subscriptionService;
         } // acest lucru este complet necesar cand lucram cu baza de date
 
 
@@ -27,8 +34,7 @@ namespace GymWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Subscribe(int planId)
         {
-            var plan = await _context.MembershipPlans
-                .FindAsync(planId);
+            var plan = await _subscriptionService.GetPlanAsync(planId);
 
             if ( plan == null)
             {
@@ -38,7 +44,7 @@ namespace GymWebApp.Controllers
 
             var userId = _userManager.GetUserId(User);
 
-            bool hasActiveSub = await _context.Subscriptions.AnyAsync( s => s.UserId == userId && s.EndDate >= DateTime.Today);
+            bool hasActiveSub = await _subscriptionService.HasActiveSubscriptionAsync(userId);
 
             if (hasActiveSub)
             {

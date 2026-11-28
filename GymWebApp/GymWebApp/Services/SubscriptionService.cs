@@ -14,5 +14,10 @@ namespace GymWebApp.Services
         {
             return await _context.MembershipPlans.FindAsync(planId);
         }
+
+        public async Task<bool> HasActiveSubscriptionAsync(string userId)
+        {
+            return await _context.Subscriptions.AnyAsync(s => s.UserId == userId && s.EndDate >= DateTime.Today);
+        }
     }
 }
