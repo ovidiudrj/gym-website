@@ -11,5 +11,15 @@ namespace GymWebApp.Data
         public DbSet<FitnessClass> FitnessClasses { get; set; }
         public DbSet<ClassSession> ClassSessions { get; set; }
         public DbSet<Subscription> Subscriptions { get; set; }
+        public DbSet<ClassSessionBooking> ClassSessionBookings { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            builder.Entity<ClassSessionBooking>()
+                .HasIndex(b => new { b.UserId, b.ClassSessionId , b.Date})
+                .IsUnique();
+        }
     }
 }

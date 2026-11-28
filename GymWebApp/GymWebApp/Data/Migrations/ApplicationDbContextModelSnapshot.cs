@@ -106,17 +106,48 @@ namespace GymWebApp.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
                     b.Property<int>("FitnessClassId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("StartTime")
-                        .HasColumnType("datetime2");
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
 
                     b.HasKey("Id");
 
                     b.HasIndex("FitnessClassId");
 
                     b.ToTable("ClassSessions");
+                });
+
+            modelBuilder.Entity("GymWebApp.Models.ClassSessionBooking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassSessionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassSessionId");
+
+                    b.HasIndex("UserId", "ClassSessionId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("ClassSessionBookings");
                 });
 
             modelBuilder.Entity("GymWebApp.Models.FitnessClass", b =>
@@ -378,6 +409,25 @@ namespace GymWebApp.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("FitnessClass");
+                });
+
+            modelBuilder.Entity("GymWebApp.Models.ClassSessionBooking", b =>
+                {
+                    b.HasOne("GymWebApp.Models.ClassSession", "ClassSession")
+                        .WithMany()
+                        .HasForeignKey("ClassSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GymWebApp.Models.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ClassSession");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("GymWebApp.Models.FitnessClass", b =>
