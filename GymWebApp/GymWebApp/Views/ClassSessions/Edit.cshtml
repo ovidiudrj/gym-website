@@ -1,49 +1,50 @@
 @model GymWebApp.Models.ClassSession
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Session";
 }
 
-<h1>Edit</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Edit Session</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</div>
 
-<h4>ClassSession</h4>
-<hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="FitnessClassId" class="control-label"></label>
-                <input asp-for="FitnessClassId" class="form-control" />
+
+            <div class="mb-3">
+                <label asp-for="FitnessClassId" class="form-label">Class</label>
+                <select asp-for="FitnessClassId" class="form-select" asp-items="ViewBag.FitnessClassId">
+                    <option value="">-- Choose a class --</option>
+                </select>
                 <span asp-validation-for="FitnessClassId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="FitnessClass" class="control-label"></label>
-                <input asp-for="FitnessClass" class="form-control" />
-                <span asp-validation-for="FitnessClass" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DayOfWeek" class="control-label"></label>
-                <input asp-for="DayOfWeek" class="form-control" />
+
+            <div class="mb-3">
+                <label asp-for="DayOfWeek" class="form-label">Day</label>
+                <select asp-for="DayOfWeek" class="form-select" asp-items="Html.GetEnumSelectList<DayOfWeek>()">
+                    <option value="">-- Choose a day --</option>
+                </select>
                 <span asp-validation-for="DayOfWeek" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="StartTime" class="control-label"></label>
-                <input asp-for="StartTime" class="form-control" />
+
+            <div class="mb-3">
+                <label asp-for="StartTime" class="form-label">Start Time</label>
+                <input asp-for="StartTime" type="time" class="form-control" />
                 <span asp-validation-for="StartTime" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

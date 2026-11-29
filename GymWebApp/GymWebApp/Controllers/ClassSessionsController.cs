@@ -60,6 +60,7 @@ public class ClassSessionsController : Controller
         {
             return NotFound();
         }
+        ViewData["FitnessClassId"] = new SelectList(_context.FitnessClasses, "Id", "Name", classsession.FitnessClassId);
         return View(classsession);
     }
 
@@ -68,7 +69,7 @@ public class ClassSessionsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,FitnessClassId,FitnessClass,DayOfWeek,StartTime")] ClassSession classsession)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,FitnessClassId,DayOfWeek,StartTime")] ClassSession classsession)
     {
         if (id != classsession.Id)
         {
@@ -95,6 +96,7 @@ public class ClassSessionsController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
+        ViewData["FitnessClassId"] = new SelectList(_context.FitnessClasses, "Id", "Name", classsession.FitnessClassId);
         return View(classsession);
     }
 
