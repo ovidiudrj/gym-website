@@ -1,0 +1,40 @@
+﻿@model List<ScheduleItemViewModel>
+
+@{
+    ViewData["Title"] = "Weekly Schedule";
+}
+
+<h1 class="mb-4">Weekly Schedule</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No classes scheduled for the next 7 days.</p>
+}
+else
+{
+    <div class="schedule">
+        @foreach (var day in Model.GroupBy(i => i.Date))
+        {
+            <div class="schedule-day">
+                <div class="schedule-day-header">
+                    <div class="day-name">@day.Key.DayOfWeek</div>
+                    <div class="day-date">@day.Key.ToString("dd.MM")</div>
+                </div>
+
+                @foreach (var item in day)
+                {
+                    var endTime = item.Session.StartTime.AddMinutes(item.Session.FitnessClass!.Duration);
+
+                    <div class="session-card @(item.SpotsLeft == 0 ? "full" : "")">
+                        <div class="session-time">@item.Session.StartTime.ToString("HH:mm") - @endTime.ToString("HH:mm")</div>
+                        <div class="session-name">@item.Session.FitnessClass.Name</div>
+                        <div class="session-trainer">@item.Session.FitnessClass.Trainer?.FullName</div>
+                        <div class="session-spots">
+                            @(item.SpotsLeft > 0 ? $"{item.SpotsLeft} spots left" : "Full")
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}
