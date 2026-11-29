@@ -1,6 +1,7 @@
 using GymWebApp.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using GymWebApp.Models.ViewModels;
 
 namespace GymWebApp.Controllers
 {
