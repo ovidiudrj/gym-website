@@ -52,7 +52,7 @@ public class TrainersController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Specialization,Bio,Id,FullName,PhoneNumber")] Trainer trainer)
+    public async Task<IActionResult> Create([Bind("Specialization,Id,FullName,PhoneNumber")] Trainer trainer)
     {
         if (ModelState.IsValid)
         {
@@ -84,7 +84,7 @@ public class TrainersController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Specialization,Bio,Id,FullName,PhoneNumber")] Trainer trainer)
+    public async Task<IActionResult> Edit(int? id, [Bind("Specialization,Id,FullName,PhoneNumber")] Trainer trainer)
     {
         if (id != trainer.Id)
         {

@@ -23,9 +23,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.Specialization)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Bio)
-            </th>
+            
             <th></th>
         </tr>
     </thead>
@@ -41,9 +39,7 @@
             <td>
                 @Html.DisplayFor(model => item.Specialization)
             </td>
-            <td>
-                @Html.DisplayFor(model => item.Bio)
-            </td>
+            
                 <td class="text-end text-nowrap">
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
                     @if (User.IsInRole("Admin"))

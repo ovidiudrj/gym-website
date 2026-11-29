@@ -12,6 +12,5 @@ namespace GymWebApp.Models
         [Display(Name = "Phone Number")]
         public string PhoneNumber { get; set; } = "";
         public string Specialization { get; set; } = "";
-        public string Bio { get; set; } = "";
     }
 }
