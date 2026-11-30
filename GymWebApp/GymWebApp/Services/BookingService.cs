@@ -1,16 +1,21 @@
 ﻿using GymWebApp.Data;
+using GymWebApp.Models;
 using GymWebApp.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration.UserSecrets;
 
 namespace GymWebApp.Services
 {
     public class BookingService : IBookingService
     {
         private readonly ApplicationDbContext _context;
+        private readonly ISubscriptionService _subscriptionService;
 
-        public BookingService(ApplicationDbContext context)
+        public BookingService(ApplicationDbContext context, ISubscriptionService subscriptionService)
         {
             _context = context;
+            _subscriptionService = subscriptionService;
         }
 
         public async Task<List<ScheduleItemViewModel>> GetWeeklyScheduleAsync()
@@ -55,5 +60,74 @@ namespace GymWebApp.Services
 
             return schedule.OrderBy(i => i.Date).ThenBy(i => i.Session.StartTime).ToList();
         }
+
+        public async Task<string?> BookAsync(string userId, int classSessionId, DateOnly date)
+        {
+            if (!await _subscriptionService.HasActiveSubscriptionAsync(userId))
+                return "You need an active membership to book a class.";
+
+            if (!await IsValidDateAsync(classSessionId, date))
+                return "This session is not available on the selected date.";
+
+            if (await AlreadyBookedAsync(userId, classSessionId, date))
+                return "You already booked this session.";
+
+            if (await ClassFullAsync(classSessionId, date))
+                return "This session is full.";
+
+            _context.ClassSessionBookings.Add(new ClassSessionBooking
+            {
+                UserId = userId,
+                ClassSessionId = classSessionId,
+                Date = date
+            });
+            await _context.SaveChangesAsync();
+
+            return null;
+        }
+
+        private async Task<bool> IsValidDateAsync(int classSessionId, DateOnly date)
+        {
+            var session = await _context.ClassSessions.FindAsync(classSessionId);
+
+            if (session == null)
+                return false;
+
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            if (date < today || date >= today.AddDays(7))
+                return false;
+
+            if (date.DayOfWeek != session.DayOfWeek)
+                return false;
+
+            if (date == today && session.StartTime <= TimeOnly.FromDateTime(DateTime.Now))
+                return false;
+
+            return true;
+        }
+
+        private async Task<bool> AlreadyBookedAsync(string userId, int classSessionId, DateOnly date)
+        {
+            return await _context.ClassSessionBookings
+                .AnyAsync(c => c.UserId == userId && c.ClassSessionId == classSessionId && c.Date == date);
+        }
+
+        private async Task<bool> ClassFullAsync(int classSessionId, DateOnly date)
+        {
+            var session = await _context.ClassSessions
+                .Include(c => c.FitnessClass)
+                .FirstOrDefaultAsync(c => c.Id == classSessionId);
+
+            if (session == null)
+                return true;
+
+            var booked = await _context.ClassSessionBookings
+                .CountAsync(c => c.ClassSessionId == classSessionId && c.Date == date);
+
+            return booked >= session.FitnessClass!.Capacity;
+        }
     }
 }
+    
+
