@@ -11,18 +11,26 @@ namespace GymWebApp.Controllers
     {
         private readonly IBookingService _bookingService;
         private readonly UserManager<AppUser> _userManager;
+        private readonly ISubscriptionService _subscriptionService;
 
         public BookingsController(IBookingService bookingService,
-                                  UserManager<AppUser> userManager)
+                                  UserManager<AppUser> userManager,
+                                  ISubscriptionService subscriptionService)
         {
             _bookingService = bookingService;
             _userManager = userManager;
+            _subscriptionService = subscriptionService;
         }
 
         [AllowAnonymous]
         public async Task<IActionResult> Schedule()
         {
             var schedule = await _bookingService.GetWeeklyScheduleAsync();
+
+            var userId = _userManager.GetUserId(User);
+            ViewBag.CanBook = userId != null
+                && await _subscriptionService.HasActiveSubscriptionAsync(userId);
+
             return View(schedule);
         }
 

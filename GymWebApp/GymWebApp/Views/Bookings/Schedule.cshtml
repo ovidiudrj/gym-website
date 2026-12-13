@@ -6,6 +6,15 @@
 
 <h1 class="mb-4">Weekly Schedule</h1>
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 @if (!Model.Any())
 {
     <p class="text-muted">No classes scheduled for the next 7 days.</p>
@@ -32,6 +41,14 @@ else
                         <div class="session-spots">
                             @(item.SpotsLeft > 0 ? $"{item.SpotsLeft} spots left" : "Full")
                         </div>
+                        @if (ViewBag.CanBook == true && item.SpotsLeft > 0)
+                        {
+                            <form asp-action="Book" method="post" class="mt-2">
+                                <input type="hidden" name="classSessionId" value="@item.Session.Id" />
+                                <input type="hidden" name="date" value="@item.Date.ToString("yyyy-MM-dd")" />
+                                <button type="submit" class="btn btn-sm btn-dark w-100">Book</button>
+                            </form>
+                        }
                     </div>
                 }
             </div>
