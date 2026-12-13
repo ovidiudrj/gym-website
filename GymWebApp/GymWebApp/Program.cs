@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using GymWebApp.Models;
 using GymWebApp.Services;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,38 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ISubscriptionService, SubscriptionService>();
 // conectarea interfetei ISubscriptionService;
 builder.Services.AddScoped<IBookingService, BookingService>();
+
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.OnRejected = async (context, token) =>
+    {
+        await context.HttpContext.Response.WriteAsync(
+            "Too many requests. Please try again in a minute.", token);
+    };
+
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+    {
+        var path = httpContext.Request.Path.Value ?? "";
+
+        if (path.StartsWith("/css") || path.StartsWith("/js") || path.StartsWith("/lib")
+            || path.StartsWith("/images") || path.StartsWith("/favicon"))
+        {
+            return RateLimitPartition.GetNoLimiter("static");
+        }
+
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        return RateLimitPartition.GetFixedWindowLimiter(ip, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 100,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        });
+    });
+});
 
 var app = builder.Build();
 
@@ -49,6 +82,8 @@ else
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseRateLimiter();
 
 app.UseAuthorization();
 
