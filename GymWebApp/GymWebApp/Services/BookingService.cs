@@ -81,7 +81,15 @@ namespace GymWebApp.Services
                 ClassSessionId = classSessionId,
                 Date = date
             });
-            await _context.SaveChangesAsync();
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                return "You already booked this session.";
+            }
 
             return null;
         }
