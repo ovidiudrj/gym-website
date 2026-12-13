@@ -50,5 +50,28 @@ namespace GymWebApp.Controllers
 
             return RedirectToAction("Schedule");
         }
+
+        public async Task<IActionResult> MyBookings()
+        {
+            var userId = _userManager.GetUserId(User);
+            var bookings = await _bookingService.GetUserBookingsAsync(userId!);
+            return View(bookings);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancel(int bookingId)
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var error = await _bookingService.CancelBookingAsync(userId!, bookingId);
+
+            if (error != null)
+                TempData["Error"] = error;
+            else
+                TempData["Success"] = "Booking cancelled.";
+
+            return RedirectToAction("MyBookings");
+        }
     }
 }

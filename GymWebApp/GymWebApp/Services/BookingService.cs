@@ -127,6 +127,41 @@ namespace GymWebApp.Services
 
             return booked >= session.FitnessClass!.Capacity;
         }
+
+        public async Task<List<ClassSessionBooking>> GetUserBookingsAsync(string userId)
+        {
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            return await _context.ClassSessionBookings
+                .Include(b => b.ClassSession)
+                    .ThenInclude(s => s!.FitnessClass)
+                        .ThenInclude(c => c!.Trainer)
+                .Where(b => b.UserId == userId && b.Date >= today)
+                .OrderBy(b => b.Date)
+                .ThenBy(b => b.ClassSession!.StartTime)
+                .ToListAsync();
+        }
+
+        public async Task<string?> CancelBookingAsync(string userId, int bookingId)
+        {
+            var booking = await _context.ClassSessionBookings
+                .Include(b => b.ClassSession)
+                .FirstOrDefaultAsync(b => b.Id == bookingId && b.UserId == userId);
+
+            if (booking == null)
+                return "Booking not found.";
+
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var now = TimeOnly.FromDateTime(DateTime.Now);
+
+            if (booking.Date < today || (booking.Date == today && booking.ClassSession!.StartTime <= now))
+                return "You can't cancel a session that has already started.";
+
+            _context.ClassSessionBookings.Remove(booking);
+            await _context.SaveChangesAsync();
+
+            return null;
+        }
     }
 }
     
