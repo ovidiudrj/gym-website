@@ -72,9 +72,31 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - GymWebApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="site-footer">
+        <div class="container py-4">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <h2 class="h6 text-uppercase fw-bold">Opening Hours</h2>
+                    <p class="mb-1">Mon – Fri: 06:00 – 22:00</p>
+                    <p class="mb-0">Sat – Sun: 08:00 – 20:00</p>
+                </div>
+                <div class="col">
+                    <h2 class="h6 text-uppercase fw-bold">Location</h2>
+                    <address class="mb-0">
+                        Ioan Popasu 10<br />
+                        Brașov, România
+                    </address>
+                </div>
+                <div class="col">
+                    <h2 class="h6 text-uppercase fw-bold">Contact</h2>
+                    <p class="mb-1"><a href="tel:+40700000000">+40 787 563 197</a></p>
+                    <p class="mb-0"><a href="mailto:contact@example.com">gymwebapp@gmail.com</a></p>
+                </div>
+            </div>
+            <hr />
+            <p class="text-center small mb-0">
+                &copy; 2026 GymWebApp · <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </p>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

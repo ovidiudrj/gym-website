@@ -17,10 +17,6 @@ html {
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
-}
-
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
@@ -49,3 +45,59 @@ body {
     .navbar .nav-link:hover::after {
         transform: scaleX(1);
     }
+
+.hero-carousel .carousel-item img {
+    height: 450px;
+    object-fit: cover;
+}
+
+.hero-carousel .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius: 8px;
+    padding: 16px 24px;
+}
+
+@media (max-width: 768px) {
+    .hero-carousel .carousel-item img {
+        height: 260px;
+    }
+
+    .hero-carousel .carousel-caption p {
+        display: none;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-footer {
+    margin-top: auto;
+    background-color: #fff;
+    color: #555;
+    border-top: 1px solid #000;
+}
+
+    .site-footer h2 {
+        color: #000;
+        letter-spacing: 1px;
+    }
+
+    .site-footer a {
+        color: #000;
+        text-decoration: none;
+    }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+    .site-footer hr {
+        border-color: #ddd;
+    }
+
+.table-dark {
+    --bs-table-bg: #000;
+}
