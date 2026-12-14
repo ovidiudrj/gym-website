@@ -11,15 +11,17 @@ namespace GymWebApp.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly ISubscriptionService _subscriptionService;
+        private readonly ILogger<SubscriptionsController> _logger;
 
-        //UserManager clasa Identity care lucreaza cu utilizatorii, <AppUser> spune si cu ce tip de utilizator lucreaza
         public SubscriptionsController(
               UserManager<AppUser> userManager
-             ,ISubscriptionService subscriptionService
-            ) 
+             , ISubscriptionService subscriptionService
+             , ILogger<SubscriptionsController> logger
+            )
         {
             _userManager = userManager;
             _subscriptionService = subscriptionService;
+            _logger = logger;
         }
 
         // Actiunile Subscribe si MyMembership
@@ -37,11 +39,15 @@ namespace GymWebApp.Controllers
             if (hasActiveSub)
             {
                 TempData["Error"] = "You already have an active membership";
+                _logger.LogWarning("User {User} tried to subscribe to {Plan} but already has an active membership",
+                    User.Identity?.Name, plan.Name);
                 return RedirectToAction("MyMembership");
             }
 
             await _subscriptionService.AddSubscriptionAsync(userId!, plan);
             TempData["Success"] = $"You subscribed to {plan.Name}!";
+            _logger.LogInformation("User {User} subscribed to {Plan} ({Price})",
+                User.Identity?.Name, plan.Name, plan.Price);
             return RedirectToAction("MyMembership");
         }
         

@@ -5,7 +5,19 @@ using GymWebApp.Models;
 using GymWebApp.Services;
 using System.Threading.RateLimiting;
 
+using Serilog;
+using Serilog.Events;
+using Serilog.Filters;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSerilog(config => config
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .WriteTo.Console()
+    .WriteTo.Logger(file => file
+        .Filter.ByIncludingOnly(Matching.FromSource("GymWebApp"))
+        .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day)));
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");

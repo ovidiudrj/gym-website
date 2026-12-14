@@ -12,14 +12,17 @@ namespace GymWebApp.Controllers
         private readonly IBookingService _bookingService;
         private readonly UserManager<AppUser> _userManager;
         private readonly ISubscriptionService _subscriptionService;
+        private readonly ILogger<BookingsController> _logger;
 
         public BookingsController(IBookingService bookingService,
                                   UserManager<AppUser> userManager,
-                                  ISubscriptionService subscriptionService)
+                                  ISubscriptionService subscriptionService,
+                                  ILogger<BookingsController> logger)
         {
             _bookingService = bookingService;
             _userManager = userManager;
             _subscriptionService = subscriptionService;
+            _logger = logger;
         }
 
         [AllowAnonymous]
@@ -44,9 +47,17 @@ namespace GymWebApp.Controllers
             var error = await _bookingService.BookAsync(userId!, classSessionId, date);
 
             if (error != null)
+            {
                 TempData["Error"] = error;
+                _logger.LogWarning("User {User} failed to book session {SessionId} on {Date}: {Error}",
+                    User.Identity?.Name, classSessionId, date, error);
+            }
             else
+            {
                 TempData["Success"] = "Booking confirmed!";
+                _logger.LogInformation("User {User} booked session {SessionId} on {Date}",
+                    User.Identity?.Name, classSessionId, date);
+            }
 
             return RedirectToAction("Schedule");
         }
@@ -67,9 +78,17 @@ namespace GymWebApp.Controllers
             var error = await _bookingService.CancelBookingAsync(userId!, bookingId);
 
             if (error != null)
+            {
                 TempData["Error"] = error;
+                _logger.LogWarning("User {User} failed to cancel booking {BookingId}: {Error}",
+                    User.Identity?.Name, bookingId, error);
+            }
             else
+            {
                 TempData["Success"] = "Booking cancelled.";
+                _logger.LogInformation("User {User} cancelled booking {BookingId}",
+                    User.Identity?.Name, bookingId);
+            }
 
             return RedirectToAction("MyBookings");
         }

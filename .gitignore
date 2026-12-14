@@ -428,3 +428,5 @@ FodyWeavers.xsd
 #*.lscache
 
 GymWebApp/GymWebApp/wwwroot/uploads/
+
+GymWebApp/GymWebApp/Logs/
