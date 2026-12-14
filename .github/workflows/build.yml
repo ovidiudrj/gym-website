@@ -1,0 +1,29 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore packages
+        run: dotnet restore GymWebApp/GymWebApp.slnx
+
+      - name: Build
+        run: dotnet build GymWebApp/GymWebApp.slnx --no-restore --configuration Release
+
+      - name: Run tests
+        run: dotnet test GymWebApp/GymWebApp.slnx --no-build --configuration Release
