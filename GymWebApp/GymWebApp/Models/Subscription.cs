@@ -1,4 +1,6 @@
-﻿namespace GymWebApp.Models
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace GymWebApp.Models
 {
     public class Subscription
     {
@@ -9,6 +11,8 @@
         public MembershipPlan? MembershipPlan { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+       
+        [Precision(18, 2)]
         public decimal PricePaid { get; set; }
     }
 }

@@ -194,6 +194,7 @@ namespace GymWebApp.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -216,6 +217,7 @@ namespace GymWebApp.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("PricePaid")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("StartDate")
