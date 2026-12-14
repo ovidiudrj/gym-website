@@ -11,7 +11,7 @@
 
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="Create">
+        <form asp-action="Create" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
@@ -30,6 +30,11 @@
                 <label asp-for="Specialization" class="form-label"></label>
                 <input asp-for="Specialization" class="form-control" />
                 <span asp-validation-for="Specialization" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="photo" class="form-label">Photo</label>
+                <input type="file" id="photo" name="photo" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                @Html.ValidationMessage("photo", "", new { @class = "text-danger" })
             </div>
 
             <button type="submit" class="btn btn-primary">Create</button>

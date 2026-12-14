@@ -101,3 +101,25 @@ body {
 .table-dark {
     --bs-table-bg: #000;
 }
+
+.trainer-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .trainer-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+.trainer-photo {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.trainer-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e9ecef;
+    color: #6c757d;
+}

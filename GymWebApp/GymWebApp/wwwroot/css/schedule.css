@@ -39,12 +39,12 @@
     padding: 10px 12px;
     margin-top: 8px;
     animation: fadeInUp 0.4s ease-out;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
     .session-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
     }
 
     .session-card.full {

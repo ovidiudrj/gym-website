@@ -22,6 +22,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ISubscriptionService, SubscriptionService>();
 // conectarea interfetei ISubscriptionService;
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<ImageService>();
 
 
 builder.Services.AddRateLimiter(options =>
