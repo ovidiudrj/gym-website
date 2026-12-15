@@ -23,24 +23,6 @@ public class FitnessClassesController : Controller
         return View(await _context.FitnessClasses.Include(f => f.Trainer).ToListAsync());
     }
 
-    // GET: FITNESSCLASSS/Details/5
-    [AllowAnonymous]
-    public async Task<IActionResult> Details(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var fitnessclass = await _context.FitnessClasses.Include(f => f.Trainer).FirstOrDefaultAsync(m => m.Id == id);
-        if (fitnessclass == null)
-        {
-            return NotFound();
-        }
-
-        return View(fitnessclass);
-    }
-
     // GET: FITNESSCLASSS/Create
     public IActionResult Create()
     {

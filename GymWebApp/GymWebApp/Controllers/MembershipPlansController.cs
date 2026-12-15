@@ -30,25 +30,6 @@ public class MembershipPlansController : Controller
         return View(await _context.MembershipPlans.ToListAsync());
     }
 
-    // GET: MEMBERSHIPPLANS/Details/5
-    [AllowAnonymous]
-    public async Task<IActionResult> Details(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var membershipplan = await _context.MembershipPlans
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (membershipplan == null)
-        {
-            return NotFound();
-        }
-
-        return View(membershipplan);
-    }
-
     // GET: MEMBERSHIPPLANS/Create
     public IActionResult Create()
     {
