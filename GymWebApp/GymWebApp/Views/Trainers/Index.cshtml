@@ -4,12 +4,15 @@
     ViewData["Title"] = "Our Trainers";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="page-header mb-4">
+    <div></div>
     <h1 class="mb-0">Our Trainers</h1>
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-action="Create" class="btn btn-primary">+ Add Trainer</a>
-    }
+    <div class="text-end">
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Add Trainer</a>
+        }
+    </div>
 </div>
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
     @foreach (var item in Model)

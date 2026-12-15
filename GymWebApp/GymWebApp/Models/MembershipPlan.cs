@@ -13,6 +13,7 @@ namespace GymWebApp.Models
         public decimal Price { get; set; }
     
         [Display(Name = "Duration")]
+        [Range(1, 365)]
         public int DurationDays { get; set; }
     }
 }

@@ -29,6 +29,14 @@
                 </div>
                 <span asp-validation-for="Price" class="text-danger"></span>
             </div>
+            <div class="mb-3">
+                <label asp-for="DurationDays" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="DurationDays" class="form-control" />
+                    <span class="input-group-text">days</span>
+                </div>
+                <span asp-validation-for="DurationDays" class="text-danger"></span>
+            </div>
 
             <button type="submit" class="btn btn-primary">Save</button>
             <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>

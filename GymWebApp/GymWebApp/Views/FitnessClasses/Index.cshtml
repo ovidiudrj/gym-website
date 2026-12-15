@@ -4,56 +4,36 @@
     ViewData["Title"] = "Our classes";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="page-header mb-4">
+    <div></div>
     <h1 class="mb-0">Our Fitness Classes</h1>
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-action="Create" class="btn btn-primary">+ Add Class</a>
-    }
+    <div class="text-end">
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Add Trainer</a>
+        }
+    </div>
 </div>
-<table class="table table-striped table-hover align-middle">
-    <thead class="table-dark">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Duration)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Capacity)
-            </th>
-           
-            <th>
-                @Html.DisplayNameFor(model => model.Trainer)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Duration) minutes
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Capacity)
-            </td>
-            
-            <td>
-                @Html.DisplayFor(model => item.Trainer!.FullName)
-            </td>
-                <td class="text-end text-nowrap">
-                    @if (User.IsInRole("Admin"))
-                    {
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 text-center class-card">
+                <div class="card-body">
+                    <h2 class="h4 card-title">@item.Name</h2>
+                    <p class="text-muted mb-2">with @item.Trainer?.FullName</p>
+                    <p class="mb-0">@item.Duration min · max @item.Capacity people</p>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="card-footer bg-white">
                         <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
                         <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
-                    }
-                </td>
-        </tr>
-}
-    </tbody>
-</table>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

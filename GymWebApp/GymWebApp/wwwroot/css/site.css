@@ -102,11 +102,15 @@ body {
     --bs-table-bg: #000;
 }
 
-.trainer-card {
+.trainer-card,
+.plan-card,
+.class-card {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-    .trainer-card:hover {
+    .trainer-card:hover,
+    .plan-card:hover,
+    .class-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
@@ -122,4 +126,10 @@ body {
     justify-content: center;
     background-color: #e9ecef;
     color: #6c757d;
+}
+
+.page-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
 }
