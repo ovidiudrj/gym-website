@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="GymWebApp.Tests/GymWebApp.Tests.csproj" Id="2a9c6b72-1c0c-4300-bdd4-6fa1d1141e70" />
   <Project Path="GymWebApp/GymWebApp.csproj" />
 </Solution>
