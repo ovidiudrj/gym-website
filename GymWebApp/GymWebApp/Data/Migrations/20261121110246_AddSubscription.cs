@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -10,76 +11,51 @@ namespace GymWebApp.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Subscriptions_MembershipPlans_MembershipPlanId1",
-                table: "Subscriptions");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Subscriptions_MembershipPlanId1",
-                table: "Subscriptions");
-
-            migrationBuilder.DropColumn(
-                name: "MembershipPlanId1",
-                table: "Subscriptions");
-
-            migrationBuilder.AlterColumn<int>(
-                name: "MembershipPlanId",
-                table: "Subscriptions",
-                type: "int",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(max)");
+            migrationBuilder.CreateTable(
+                name: "Subscriptions",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    MembershipPlanId = table.Column<int>(type: "int", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    PricePaid = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Subscriptions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Subscriptions_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Subscriptions_MembershipPlans_MembershipPlanId",
+                        column: x => x.MembershipPlanId,
+                        principalTable: "MembershipPlans",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Subscriptions_MembershipPlanId",
                 table: "Subscriptions",
                 column: "MembershipPlanId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Subscriptions_MembershipPlans_MembershipPlanId",
+            migrationBuilder.CreateIndex(
+                name: "IX_Subscriptions_UserId",
                 table: "Subscriptions",
-                column: "MembershipPlanId",
-                principalTable: "MembershipPlans",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                column: "UserId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Subscriptions_MembershipPlans_MembershipPlanId",
-                table: "Subscriptions");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Subscriptions_MembershipPlanId",
-                table: "Subscriptions");
-
-            migrationBuilder.AlterColumn<string>(
-                name: "MembershipPlanId",
-                table: "Subscriptions",
-                type: "nvarchar(max)",
-                nullable: false,
-                oldClrType: typeof(int),
-                oldType: "int");
-
-            migrationBuilder.AddColumn<int>(
-                name: "MembershipPlanId1",
-                table: "Subscriptions",
-                type: "int",
-                nullable: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Subscriptions_MembershipPlanId1",
-                table: "Subscriptions",
-                column: "MembershipPlanId1");
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Subscriptions_MembershipPlans_MembershipPlanId1",
-                table: "Subscriptions",
-                column: "MembershipPlanId1",
-                principalTable: "MembershipPlans",
-                principalColumn: "Id");
+            migrationBuilder.DropTable(
+                name: "Subscriptions");
         }
     }
 }
